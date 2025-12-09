@@ -5,12 +5,12 @@ from torchvision import transforms
 
 class FoodDataset(Dataset):
     """
-    自定义数据集类，用于加载 foods 文件夹下的图片。
+    自定义数据集类，用于加载 data/raw/foods 文件夹下的图片。
     每个子文件夹名作为类别名。
     """
     def __init__(self, root_dir, transform=None):
         """
-        :param root_dir: 数据集根目录（如 foods 文件夹路径）
+        :param root_dir: 数据集根目录（如 data/raw/foods 文件夹路径）
         :param transform: 预处理/增强操作
         """
         self.root_dir = root_dir
@@ -63,7 +63,7 @@ val_transform = transforms.Compose([
 
 # 使用方法示例（放在主训练脚本里）：
 # from data.dataset import FoodDataset, train_transform
-# dataset = FoodDataset(root_dir='foods/foods', transform=train_transform)
+# dataset = FoodDataset(root_dir='data/raw/foods', transform=train_transform)
 # dataloader = DataLoader(dataset, batch_size=32, shuffle=True, num_workers=4)
 # for images, labels in dataloader:
 #     ... # 训练代码
